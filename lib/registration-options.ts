@@ -38,9 +38,9 @@ export const experienceOptions = [
 ];
 export const jobSupportOptions = ["Yes, definitely", "Not at the moment"];
 export const nlsCourses = [
-  "Cybersecurity",
-  "Web Development",
-  "AI in Legal Practice",
+  "Web designs & development",
+  "Cyber security in legal practice",
+  "Artificial intelligence in legal practice",
 ];
 export const NLS_CAMPUS = "Port Harcourt Campus";
 export const NLS_COURSE_PRICE = 50000;

@@ -163,17 +163,18 @@ export default function RegistrationForm() {
           <div className="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-brand-orange/15 blur-2xl" />
 
           <span className="relative inline-flex items-center gap-1.5 rounded-full bg-brand-orange-dark px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
-            Nigeria Law School × ETSCROC Tech
+            Nigeria Law School (PH Campus) × ETSCROC Tech
           </span>
 
           <h1 className="relative text-3xl font-extrabold text-gray-900 tracking-tight mt-3">
-            Nigeria Law School × ETSCROC Tech Training Registration
+            Nigeria Law School (PH Campus) × ETSCROC Tech Training
+            Registration
           </h1>
           <p className="relative text-sm text-gray-600 leading-relaxed mt-3 max-w-md">
-            Welcome to the Nigeria Law School × ETSCROC Tech Training
-            Programme. Please complete this form after making payment.
-            Ensure that the information provided matches your payment
-            details.
+            Welcome to the Nigeria Law School (PH Campus) × ETSCROC Tech
+            Training Programme. Please complete this form after making
+            payment. Ensure that the information provided matches your
+            payment details.
           </p>
           <p className="relative text-sm font-semibold text-gray-800 mt-3">
             Course fee: ₦{NLS_COURSE_PRICE.toLocaleString()} per course.
@@ -235,7 +236,7 @@ export default function RegistrationForm() {
             </Field>
 
             <Field
-              label="Nigeria Law School Student ID / Matriculation Number"
+              label="Nigeria Law School (PH Campus) Student ID / Matriculation Number"
               htmlFor="matricNumber"
             >
               <input

@@ -90,12 +90,12 @@ export async function sendRegistrationConfirmationEmail(params: {
   return sendMail({
     to,
     subject: `We've received your registration (${registrationId})`,
-    text: `Hi ${fullName},\n\nWe've received your Nigeria Law School × ETSCROC Tech Training registration for ${courseList} along with your proof of payment.\n\nYour Registration ID is ${registrationId} — please keep this for your records.\n\nOur team will review your payment and follow up once it has been checked.`,
+    text: `Hi ${fullName},\n\nWe've received your Nigeria Law School (PH Campus) × ETSCROC Tech Training registration for ${courseList} along with your proof of payment.\n\nYour Registration ID is ${registrationId} — please keep this for your records.\n\nOur team will review your payment and follow up once it has been checked.`,
     html: renderEmailHtml({
       badge: "Registration Received",
       bodyHtml: `
         <p>Hi ${fullName},</p>
-        <p>We've received your Nigeria Law School × ETSCROC Tech Training registration along with your proof of payment.</p>
+        <p>We've received your Nigeria Law School (PH Campus) × ETSCROC Tech Training registration along with your proof of payment.</p>
         ${renderDetailsBox([
           { label: "Registration ID", value: registrationId },
           { label: "Courses", value: courseList },
@@ -132,11 +132,11 @@ export async function sendAdminNewRegistrationEmail(params: {
   return sendMail({
     to: ADMIN_NOTIFICATION_EMAIL,
     subject: `New NLS registration: ${fullName} (${registrationId})`,
-    text: `${fullName} submitted a Nigeria Law School × ETSCROC Tech Training registration.\nRegistration ID: ${registrationId}\nCourses: ${courseList}\nAmount paid: ${amount}\nPayment reference: ${paymentReference}\nWhatsApp: ${whatsappPhone}\nEmail: ${email}\nMatric number: ${matricNumber}`,
+    text: `${fullName} submitted a Nigeria Law School (PH Campus) × ETSCROC Tech Training registration.\nRegistration ID: ${registrationId}\nCourses: ${courseList}\nAmount paid: ${amount}\nPayment reference: ${paymentReference}\nWhatsApp: ${whatsappPhone}\nEmail: ${email}\nMatric number: ${matricNumber}`,
     html: renderEmailHtml({
       badge: "New Registration",
       bodyHtml: `
-        <p><strong>${fullName}</strong> submitted a Nigeria Law School × ETSCROC Tech Training registration.</p>
+        <p><strong>${fullName}</strong> submitted a Nigeria Law School (PH Campus) × ETSCROC Tech Training registration.</p>
         ${renderDetailsBox([
           { label: "Registration ID", value: registrationId },
           { label: "Courses", value: courseList },
@@ -162,12 +162,12 @@ export async function sendRegistrationApprovedEmail(params: {
   return sendMail({
     to,
     subject: "Your payment has been approved",
-    text: `Hi ${fullName},\n\nYour payment for your Nigeria Law School × ETSCROC Tech Training registration (${registrationId}) for ${courseList} has been approved. Your registration is now confirmed.`,
+    text: `Hi ${fullName},\n\nYour payment for your Nigeria Law School (PH Campus) × ETSCROC Tech Training registration (${registrationId}) for ${courseList} has been approved. Your registration is now confirmed.`,
     html: renderEmailHtml({
       badge: "Payment Approved",
       bodyHtml: `
         <p>Hi ${fullName},</p>
-        <p>Your payment for your Nigeria Law School × ETSCROC Tech Training registration has been approved. Your registration is now confirmed.</p>
+        <p>Your payment for your Nigeria Law School (PH Campus) × ETSCROC Tech Training registration has been approved. Your registration is now confirmed.</p>
         ${renderDetailsBox([
           { label: "Registration ID", value: registrationId },
           { label: "Courses", value: courseList },
@@ -188,12 +188,12 @@ export async function sendRegistrationRejectedEmail(params: {
   return sendMail({
     to,
     subject: "Update on your registration payment",
-    text: `Hi ${fullName},\n\nWe were unable to verify the payment for your Nigeria Law School × ETSCROC Tech Training registration (${registrationId}) for ${courseList}. Please reply to this email or reach out so we can resolve this.`,
+    text: `Hi ${fullName},\n\nWe were unable to verify the payment for your Nigeria Law School (PH Campus) × ETSCROC Tech Training registration (${registrationId}) for ${courseList}. Please reply to this email or reach out so we can resolve this.`,
     html: renderEmailHtml({
       badge: "Payment Update",
       bodyHtml: `
         <p>Hi ${fullName},</p>
-        <p>We were unable to verify the payment for your Nigeria Law School × ETSCROC Tech Training registration. Please reply to this email or reach out so we can resolve this.</p>
+        <p>We were unable to verify the payment for your Nigeria Law School (PH Campus) × ETSCROC Tech Training registration. Please reply to this email or reach out so we can resolve this.</p>
         ${renderDetailsBox([
           { label: "Registration ID", value: registrationId },
           { label: "Courses", value: courseList },
