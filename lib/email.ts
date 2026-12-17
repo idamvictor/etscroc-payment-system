@@ -202,3 +202,101 @@ export async function sendRegistrationRejectedEmail(params: {
     }),
   });
 }
+
+// Cohort fields are typed by applicants, so escape them before they go into
+// email HTML.
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function escapeRows(rows: { label: string; value: string }[]) {
+  return rows.map((r) => ({ label: r.label, value: escapeHtml(r.value) }));
+}
+
+export interface CohortRegistrationEmailData {
+  registrationId: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  gender: string;
+  country: string;
+  state: string;
+  employmentStatus: string;
+  educationLevel: string;
+  course: string;
+  priorExperience: string;
+  jobSupport: string;
+  referralCode: string | null;
+  amount: number;
+  paymentReference: string;
+}
+
+export async function sendCohortPaymentConfirmationEmail(
+  data: CohortRegistrationEmailData,
+): Promise<boolean> {
+  const { firstName, email, course, registrationId, amount } = data;
+  const amountText = `₦${amount.toLocaleString()}`;
+  return sendMail({
+    to: email,
+    subject: `We've received your payment (${registrationId})`,
+    text: `Hi ${firstName},\n\nThank you for registering for The Etscroc Virtual Tech Cohort August 2026. We've received your payment of ${amountText} for ${course}.\n\nYour Registration ID is ${registrationId}. Please keep it for your records.\n\nSubmission of this form does not automatically guarantee admission into the cohort. Our team will review your application and follow up with you.`,
+    html: renderEmailHtml({
+      badge: "Payment Received",
+      bodyHtml: `
+        <p>Hi ${escapeHtml(firstName)},</p>
+        <p>Thank you for registering for The Etscroc Virtual Tech Cohort August 2026. We've received your payment.</p>
+        ${renderDetailsBox(
+          escapeRows([
+            { label: "Registration ID", value: registrationId },
+            { label: "Course", value: course },
+            { label: "Amount paid", value: amountText },
+          ]),
+        )}
+        <p>Submission of this form does not automatically guarantee admission into the cohort. Our team will review your application and follow up with you. Please keep your Registration ID for your records.</p>
+      `,
+    }),
+  });
+}
+
+export async function sendAdminNewCohortRegistrationEmail(
+  data: CohortRegistrationEmailData,
+): Promise<boolean> {
+  if (!ADMIN_NOTIFICATION_EMAIL) return false;
+  const fullName = `${data.firstName} ${data.lastName}`;
+  const rows = [
+    { label: "Registration ID", value: data.registrationId },
+    { label: "Course", value: data.course },
+    { label: "Amount paid", value: `₦${data.amount.toLocaleString()}` },
+    { label: "Payment reference", value: data.paymentReference },
+    { label: "Email", value: data.email },
+    { label: "Phone", value: data.phone },
+    { label: "Gender", value: data.gender },
+    { label: "Country", value: data.country },
+    { label: "State/City", value: data.state },
+    { label: "Employment/Study status", value: data.employmentStatus },
+    { label: "Educational level", value: data.educationLevel },
+    { label: "Prior tech experience", value: data.priorExperience },
+    { label: "Job support", value: data.jobSupport },
+    { label: "Referral code", value: data.referralCode || "—" },
+  ];
+  return sendMail({
+    to: ADMIN_NOTIFICATION_EMAIL,
+    subject: `New Tech Cohort registration: ${fullName} (${data.registrationId})`,
+    text: `${fullName} registered and paid for The Etscroc Virtual Tech Cohort August 2026.\n${rows
+      .map((r) => `${r.label}: ${r.value}`)
+      .join("\n")}`,
+    html: renderEmailHtml({
+      badge: "New Cohort Registration",
+      bodyHtml: `
+        <p><strong>${escapeHtml(fullName)}</strong> registered and paid for The Etscroc Virtual Tech Cohort August 2026.</p>
+        ${renderDetailsBox(escapeRows(rows))}
+      `,
+    }),
+  });
+}

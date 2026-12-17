@@ -1,5 +1,5 @@
-import RegistrationForm from "@/components/RegistrationForm";
+import CohortRegistrationForm from "@/components/CohortRegistrationForm";
 
 export default function FormPage() {
-  return <RegistrationForm />;
+  return <CohortRegistrationForm />;
 }

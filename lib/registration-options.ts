@@ -84,3 +84,47 @@ export const nigerianStates = [
   "Yobe",
   "Zamfara",
 ];
+
+export const COHORT_NAME = "The Etscroc Virtual Tech Cohort August 2026";
+export const COHORT_COURSE_PRICE = 50000;
+
+// Order and wording match the cohort Google Form (FCT listed last).
+export const cohortStates = [
+  "Abia",
+  "Adamawa",
+  "Akwa Ibom",
+  "Anambra",
+  "Bauchi",
+  "Bayelsa",
+  "Benue",
+  "Borno",
+  "Cross River",
+  "Delta",
+  "Ebonyi",
+  "Edo",
+  "Ekiti",
+  "Enugu",
+  "Gombe",
+  "Imo",
+  "Jigawa",
+  "Kaduna",
+  "Kano",
+  "Katsina",
+  "Kebbi",
+  "Kogi",
+  "Kwara",
+  "Lagos",
+  "Nasarawa",
+  "Niger",
+  "Ogun",
+  "Ondo",
+  "Osun",
+  "Oyo",
+  "Plateau",
+  "Rivers",
+  "Sokoto",
+  "Taraba",
+  "Yobe",
+  "Zamfara",
+  "Federal Capital Territory (Abuja)",
+];

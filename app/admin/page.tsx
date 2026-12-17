@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ClipboardList, ExternalLink } from "lucide-react";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { formatNlsRegistrationId } from "@/lib/nls-registration-id";
+import AdminSectionNav from "./AdminSectionNav";
 import LogoutButton from "./LogoutButton";
 import RefreshButton from "./RefreshButton";
 import StatusActions from "./StatusActions";
@@ -73,6 +74,7 @@ export default async function AdminPage({
     <div className="min-h-screen bg-background">
       <div className="h-1 w-full bg-linear-to-r from-brand-orange-dark via-brand-orange to-brand-blue" />
       <div className="max-w-400 mx-auto p-6">
+        <AdminSectionNav active="law" />
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
             <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-brand-orange-dark to-brand-orange text-white shadow-sm">

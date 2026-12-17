@@ -1,5 +1,5 @@
 import PaymentForm from "@/components/PaymentForm";
 
-export default function Home() {
+export default function PaymentPage() {
   return <PaymentForm />;
 }
