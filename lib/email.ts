@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { COHORT_NAME } from "@/lib/registration-options";
 
 // Server-only module: holds Gmail SMTP credentials. Never import from a
 // "use client" component.
@@ -245,12 +246,12 @@ export async function sendCohortPaymentConfirmationEmail(
   return sendMail({
     to: email,
     subject: `We've received your payment (${registrationId})`,
-    text: `Hi ${firstName},\n\nThank you for registering for The Etscroc Virtual Tech Cohort August 2026. We've received your payment of ${amountText} for ${course}.\n\nYour Registration ID is ${registrationId}. Please keep it for your records.\n\nSubmission of this form does not automatically guarantee admission into the cohort. Our team will review your application and follow up with you.`,
+    text: `Hi ${firstName},\n\nThank you for registering for ${COHORT_NAME}. We've received your payment of ${amountText} for ${course}.\n\nYour Registration ID is ${registrationId}. Please keep it for your records.\n\nSubmission of this form does not automatically guarantee admission into the cohort. Our team will review your application and follow up with you.`,
     html: renderEmailHtml({
       badge: "Payment Received",
       bodyHtml: `
         <p>Hi ${escapeHtml(firstName)},</p>
-        <p>Thank you for registering for The Etscroc Virtual Tech Cohort August 2026. We've received your payment.</p>
+        <p>Thank you for registering for ${COHORT_NAME}. We've received your payment.</p>
         ${renderDetailsBox(
           escapeRows([
             { label: "Registration ID", value: registrationId },
@@ -288,13 +289,13 @@ export async function sendAdminNewCohortRegistrationEmail(
   return sendMail({
     to: ADMIN_NOTIFICATION_EMAIL,
     subject: `New Tech Cohort registration: ${fullName} (${data.registrationId})`,
-    text: `${fullName} registered and paid for The Etscroc Virtual Tech Cohort August 2026.\n${rows
+    text: `${fullName} registered and paid for ${COHORT_NAME}.\n${rows
       .map((r) => `${r.label}: ${r.value}`)
       .join("\n")}`,
     html: renderEmailHtml({
       badge: "New Cohort Registration",
       bodyHtml: `
-        <p><strong>${escapeHtml(fullName)}</strong> registered and paid for The Etscroc Virtual Tech Cohort August 2026.</p>
+        <p><strong>${escapeHtml(fullName)}</strong> registered and paid for ${COHORT_NAME}.</p>
         ${renderDetailsBox(escapeRows(rows))}
       `,
     }),

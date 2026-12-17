@@ -141,8 +141,8 @@ export default function CohortRegistrationForm() {
             {COHORT_NAME}
           </h1>
           <p className="relative text-sm text-gray-600 leading-relaxed mt-3">
-            This is the official form for The Etscroc Virtual Tech Cohort
-            August 2026 at Etscroc Tech and Business Agency.
+            This is the official form for {COHORT_NAME} at Etscroc Tech and
+            Business Agency.
           </p>
           <p className="relative text-sm text-gray-600 leading-relaxed mt-3">
             Learn beginner-friendly tech and digital skills, go from zero to

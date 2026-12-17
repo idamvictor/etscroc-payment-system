@@ -85,7 +85,7 @@ export const nigerianStates = [
   "Zamfara",
 ];
 
-export const COHORT_NAME = "The Etscroc Virtual Tech Cohort August 2026";
+export const COHORT_NAME = "The Etscroc Virtual Tech Cohort January 2027";
 export const COHORT_COURSE_PRICE = 50000;
 
 // Order and wording match the cohort Google Form (FCT listed last).
